@@ -1,0 +1,229 @@
+/* PALETA DE CORES E VARIÁVEIS */
+:root {
+    --bg-main: linear-gradient(135deg, #FFB7CE 0%, #E0BBE4 35%, #BDE0FE 70%, #CCFFCC 100%);
+    --glass-bg: rgba(255, 255, 255, 0.4);
+    --text-main: #4a4a4a;
+    --text-sub: #666;
+    --btn-shadow: rgba(0, 0, 0, 0.1);
+    --accent: #ff85a2;
+}
+
+[data-theme="dark"] {
+    --bg-main: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+    --glass-bg: rgba(20, 20, 30, 0.7);
+    --text-main: #e0e0e0;
+    --text-sub: #a0a0b0;
+    --btn-shadow: rgba(0, 0, 0, 0.5);
+    --accent: #BDE0FE;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    height: 100vh;
+    background: var(--bg-main);
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: all 0.5s ease;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.main-container {
+    display: flex;
+    width: 95vw;
+    height: 90vh;
+    max-width: 1200px;
+    gap: 20px;
+}
+
+.panel { flex: 1; display: flex; align-items: center; justify-content: center; }
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 40px;
+    padding: 30px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 25px 50px var(--btn-shadow);
+}
+
+/* ESTRELA CENTRALIZADA */
+.star-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.interactive-star {
+    width: 90px;
+    cursor: pointer;
+    animation: slowSpin 10s infinite linear;
+    transition: transform 0.8s ease;
+}
+
+.interactive-star:hover { animation: superSpin 2s infinite linear; }
+
+@keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes superSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* FORMULÁRIO DE LOGIN */
+.header-content { text-align: center; width: 100%; }
+h1 { font-family: 'Pacifico', cursive; font-size: 3rem; color: #ff85a2; margin-bottom: 5px; }
+.tagline { color: var(--text-sub); font-weight: 500; margin-bottom: 25px; }
+
+.form-group {
+    width: 100%;
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 18px;
+    border-radius: 20px;
+    border: 2px solid transparent;
+    background: rgba(255, 255, 255, 0.5);
+    text-align: center;
+    font-weight: 600;
+    font-family: 'Quicksand';
+    outline: none;
+    color: var(--text-main);
+    transition: 0.3s;
+}
+
+.btn-gradient {
+    width: 100%;
+    padding: 18px;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #FFB7CE, #FFFFD1, #BDE0FE, #CCFFCC);
+    background-size: 300% 100%;
+    color: #555;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 10px 20px var(--btn-shadow);
+}
+
+.btn-gradient:hover { background-position: 100% 0; transform: translateY(-3px); }
+
+/* BOTÃO DE TEMA (CORREÇÃO DE POSIÇÃO) */
+.theme-switch-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+    position: relative; /* Mantém dentro da div */
+}
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+}
+
+.theme-switch input { opacity: 0; width: 0; height: 0; }
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(255, 255, 255, 0.3);
+    transition: .4s;
+    border-radius: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 5px;
+}
+
+.slider i { font-size: 10px; color: var(--text-sub); }
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 4px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+input:checked + .slider { background-color: #4b3d61; }
+input:checked + .slider:before { transform: translateX(22px); }
+
+/* PLAYER */
+.player-card { justify-content: flex-start; padding-top: 40px; }
+.disc-animation {
+    position: absolute; top: 25px; left: 25px; font-size: 1.8rem;
+    color: var(--accent); background: rgba(255,255,255,0.3);
+    width: 50px; height: 50px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.spinning { animation: superSpin 4s infinite linear; }
+
+#songTitle { font-size: 1.1rem; color: var(--text-main); font-weight: 700; margin-top: 10px; }
+#songArtist { color: var(--text-sub); font-size: 0.8rem; }
+
+.visualizer-container { display: flex; gap: 4px; height: 15px; align-items: flex-end; margin: 15px 0; }
+.v-bar { width: 3px; background: var(--accent); border-radius: 5px; animation: dance 1s infinite alternate; }
+
+.player-controls { display: flex; gap: 15px; align-items: center; margin: 15px 0; }
+.ctrl-btn {
+    background: white; border: none; width: 40px; height: 40px;
+    border-radius: 50%; cursor: pointer; color: var(--accent); transition: 0.3s;
+}
+.main-play { width: 55px; height: 55px; font-size: 1.3rem; }
+
+.galaxy-volume {
+    display: flex; align-items: center; justify-content: center;
+    gap: 12px; width: 85%; margin: 10px 0; color: var(--text-main);
+}
+
+input[type="range"] { flex: 1; cursor: pointer; accent-color: var(--accent); }
+
+/* PLAYLIST */
+.playlist-container {
+    width: 100%; flex: 1; overflow-y: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 10px;
+}
+.track-row {
+    display: flex; align-items: center; gap: 10px; padding: 10px 15px;
+    background: rgba(255, 255, 255, 0.1); border-radius: 12px;
+    margin-bottom: 6px; cursor: pointer; color: var(--text-main); font-size: 0.85rem;
+}
+.track-row.active { background: white; color: var(--accent); font-weight: bold; }
+
+@keyframes dance { from { height: 20%; } to { height: 100%; } }
+
+@media (max-width: 900px) {
+    .main-container { flex-direction: column; height: auto; padding: 20px; }
+    .glass-card { height: auto; min-height: 450px; }
+}

@@ -1,0 +1,773 @@
+:root {
+
+    --bg-grad: linear-gradient(-45deg, #ffb7c5, #c8b4ff, #ffeaa7, #b2e2f2);
+
+    --text: #2d3436;
+
+    --accent: #6c5ce7;
+
+    --card: rgba(255, 255, 255, 0.75);
+
+    --glass-border: rgba(255, 255, 255, 0.4);
+
+    --safe: #2ecc71;
+
+    --warning: #f1c40f;
+
+    --danger: #e74c3c;
+
+}
+
+
+
+.theme-dark {
+
+    --bg-grad: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+
+    --text: #080808;
+
+    --accent: #38bdf8;
+
+    --card: rgba(77, 110, 161, 0.9);
+
+}
+
+
+
+.theme-cosmic {
+
+    --bg-grad: linear-gradient(-45deg, #ec1aa6, #7a0a85, #5229e4, #fcc7f0);
+
+}
+
+
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Quicksand', sans-serif; }
+
+
+
+/* PERSONALIZAÇÃO DA SCROLLBAR */
+
+::-webkit-scrollbar { width: 6px; }
+
+::-webkit-scrollbar-track { background: transparent; }
+
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 10px; }
+
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+
+
+body { height: 100vh; overflow: hidden; background: var(--bg-grad); background-size: 400% 400%; animation: moveGrad 15s ease infinite; color: var(--text); }
+
+@keyframes moveGrad { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+
+
+.app-wrapper { display: flex; height: 100vh; padding: 15px; gap: 15px; overflow: hidden; }
+
+.glass { background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 25px; }
+
+.glass-dark { background: rgba(0,0,0,0.05); border-radius: 15px; padding: 15px; }
+
+
+
+/* SIDEBAR ESTRUTURADA */
+
+.sidebar { width: 330px; display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+
+.sidebar-header { padding: 20px 20px 10px; flex-shrink: 0; }
+
+.logo { font-family: 'Pacifico', cursive; font-size: 1.8rem; text-align: center; margin-bottom: 15px; }
+
+
+
+.btn-home-destaque { width: 100%; display: flex; align-items: center; justify-content: center; gap: 12px; background: var(--text); color: #fff; border: none; padding: 14px; border-radius: 18px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+
+.btn-home-destaque:hover { transform: translateY(-2px); opacity: 0.9; }
+
+
+
+/* ÁREA DE SCROLL DA SIDEBAR */
+
+.sidebar-content-scroll { flex: 1; overflow-y: auto; padding: 10px 20px; }
+
+
+
+.progresso-container { margin-bottom: 20px; }
+
+.barra-fundo { height: 8px; background: rgba(0,0,0,0.1); border-radius: 10px; overflow: hidden; }
+
+#barraProgresso { height: 100%; background: var(--accent); width: 0%; transition: 0.8s ease; }
+
+
+
+.criacao-box { margin-bottom: 15px; }
+
+.section-title { font-size: 0.8rem; font-weight: bold; margin-bottom: 10px; opacity: 0.8; }
+
+.input-group { display: flex; gap: 5px; margin-bottom: 10px; }
+
+input, select { padding: 10px; border-radius: 10px; border: none; background: var(--card); color: var(--text); font-weight: bold; width: 100%; outline: none; font-size: 0.85rem; }
+
+.btn-principal { width: 100%; padding: 20px; margin-top: 15px; border: none; border-radius: 12px; background: var(--accent); color: #fff; cursor: pointer; font-weight: bold; }
+
+
+
+.filtros-container { display: flex; gap: 5px; margin-bottom: 15px; position: sticky; top: 0; z-index: 5; background: transparent; }
+
+.filter-btn { flex: 1; padding: 10px; border-radius: 10px; border: none; background: rgba(255,255,255,0.3); cursor: pointer; color: var(--text); font-weight: bold; font-size: 0.75rem; }
+
+.filter-btn.active { background: var(--text); color: white; }
+
+
+
+#listaCadernos { list-style: none; }
+
+.caderno-item { background: var(--card); padding: 15px; border-radius: 18px; margin-bottom: 10px; cursor: pointer; border-left: 5px solid var(--accent); transition: 0.2s; }
+
+.caderno-item:hover { transform: translateX(5px); }
+
+.meta-info-lista { font-size: 0.65rem; display: block; margin-top: 5px; opacity: 0.7; font-weight: bold; }
+
+
+
+.sidebar-footer { padding: 15px 20px; flex-shrink: 0; border-top: 1px solid rgba(0,0,0,0.05); }
+
+.theme-bubbles { display: flex; justify-content: space-around; }
+
+.bubble { width: 40px; height: 40px; border-radius: 50%; border: none; font-size: 1rem; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; }
+
+.dia { background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+
+.noite { background: #1e293b; color: white; }
+
+.arcoiris { background: linear-gradient(to right, #ff9a9e, #fad0c4); }
+
+
+
+/* MAIN CONTENT E HOME SCROLL */
+
+.main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+.full-scroll-container { height: 100%; overflow-y: auto; display: flex; flex-direction: column; }
+
+.home-inner-content { padding: 50px 20px; max-width: 800px; margin: 0 auto; width: 100%; text-align: center; }
+
+
+
+.hero-section h2 { font-size: 2.5rem; margin-bottom: 10px; }
+
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 40px 0; }
+
+.stat-card { background: var(--card); padding: 30px; border-radius: 30px; box-shadow: 0 10px 20px rgba(0,0,0,0.03); }
+
+.stat-icon { font-size: 2rem; display: block; margin-bottom: 10px; }
+
+.stat-card h4 { font-size: 2.2rem; color: var(--accent); }
+
+
+
+.sugestoes-box { padding: 30px; background: rgba(255,255,255,0.1); border-radius: 25px; border: 1px dashed var(--accent); margin-bottom: 30px; }
+
+.extra-info { font-style: italic; opacity: 0.8; }
+
+
+
+/* EDITOR */
+
+.editor-container { height: 100%; padding: 25px; display: flex; flex-direction: column; overflow: hidden; }
+
+.premium-header { display: grid; grid-template-columns: 1fr 2fr 1fr; align-items: center; margin-bottom: 20px; flex-shrink: 0; }
+
+.header-center { text-align: center; }
+
+#displayTitulo { font-size: 1.8rem; font-weight: 700; color: var(--text); }
+
+
+
+.modern-timer { background: var(--text); color: white; padding: 8px 15px; border-radius: 35px; display: flex; align-items: center; gap: 12px; }
+
+#timerDisplay { font-family: monospace; font-size: 1.2rem; font-weight: bold; }
+
+.act-btn { width: 32px; height: 32px; border-radius: 50%; border: none; cursor: pointer; color: white; font-size: 0.8rem; }
+
+.play { background: #27ae60; } .pause { background: #f39c12; } .check { background: var(--accent); }
+
+
+
+.abas-bar { display: flex; gap: 8px; margin-bottom: 15px; flex-shrink: 0; }
+
+.tab-btn { padding: 10px 15px; border-radius: 12px; border: none; background: rgba(255,255,255,0.2); cursor: pointer; font-weight: bold; color: var(--text); font-size: 0.85rem; }
+
+.tab-btn.active { background: var(--text); color: white; }
+
+
+
+.content-body { flex: 1; background: var(--card); border-radius: 22px; display: flex; flex-direction: column; padding: 20px; overflow: hidden; }
+
+.rich-toolbar { display: flex; gap: 10px; padding-bottom: 15px; border-bottom: 1px solid rgba(0,0,0,0.05); flex-shrink: 0; }
+
+#editor { flex: 1; overflow-y: auto; outline: none; font-size: 1.15rem; line-height: 1.7; padding: 10px; }
+
+
+
+/* BADGES DE URGÊNCIA */
+
+.status-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: bold; margin-top: 5px; }
+
+.prazo-safe { color: var(--safe); background: rgba(46, 204, 113, 0.1); }
+
+.prazo-warning { color: var(--warning); background: rgba(241, 196, 15, 0.1); border: 1px solid var(--warning); }
+
+.prazo-danger { color: #fff; background: var(--danger); animation: pulseRed 2s infinite; }
+
+
+
+@keyframes pulseRed { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+
+
+
+.main-footer { text-align: center; font-size: 0.75rem; opacity: 0.6; padding: 10px; flex-shrink: 0; }
+
+
+
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); }
+
+.modal-content { background: var(--card); width: 320px; margin: 10% auto; padding: 20px; border-radius: 25px; }
+
+.emoji-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; font-size: 1.5rem; text-align: center; cursor: pointer; }
+
+
+
+/* ... (Mantenha as variáveis e resets anteriores) ... */
+
+
+
+/* BOTÃO PDF COM FEEDBACK */
+
+.btn-pdf-action {
+
+    background: var(--accent);
+
+    color: white;
+
+    padding: 10px 20px;
+
+    border-radius: 15px;
+
+    border: none;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    transition: all 0.3s ease;
+
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+
+}
+
+
+
+.btn-pdf-action:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 20px rgba(108, 92, 231, 0.5);
+
+    filter: brightness(1.1);
+
+}
+
+
+
+.btn-pdf-action:active {
+
+    transform: translateY(0);
+
+}
+
+
+
+/* SCROLLBARS LATERAIS E GERAIS */
+
+::-webkit-scrollbar { width: 5px; }
+
+::-webkit-scrollbar-track { background: transparent; }
+
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 10px; }
+
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+
+
+.sidebar-content-scroll {
+
+    flex: 1;
+
+    overflow-y: auto;
+
+    padding: 10px 20px;
+
+    scrollbar-gutter: stable; /* Evita que o layout pule quando a scroll aparece */
+
+}
+
+
+
+/* ... (Mantenha o restante do CSS igual ao anterior) ... */
+
+/* TOOLBAR ESTILIZADA */
+
+.rich-toolbar {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 12px;
+
+    background: rgba(255, 255, 255, 0.4);
+
+    backdrop-filter: blur(5px);
+
+    border-radius: 18px;
+
+    margin-bottom: 15px;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+
+}
+
+
+
+.tool-group {
+
+    display: flex;
+
+    gap: 4px;
+
+    background: rgba(255, 255, 255, 0.3);
+
+    padding: 4px;
+
+    border-radius: 12px;
+
+}
+
+
+
+.tool-btn {
+
+    width: 38px;
+
+    height: 38px;
+
+    border: none;
+
+    background: transparent;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    color: var(--text);
+
+    font-size: 1.1rem;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transition: all 0.2s ease;
+
+}
+
+
+
+.tool-btn:hover {
+
+    background: var(--card);
+
+    transform: translateY(-2px);
+
+    color: var(--accent);
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+
+}
+
+
+
+.tool-btn:active {
+
+    transform: scale(0.95);
+
+}
+
+
+
+.tool-divider {
+
+    width: 1px;
+
+    height: 25px;
+
+    background: rgba(0,0,0,0.1);
+
+    margin: 0 5px;
+
+}
+
+
+
+.tool-select {
+
+    background: var(--card);
+
+    border: 1px solid rgba(0,0,0,0.1);
+
+    padding: 8px 12px;
+
+    border-radius: 10px;
+
+    font-weight: bold;
+
+    color: var(--text);
+
+    cursor: pointer;
+
+    outline: none;
+
+}
+
+
+
+/* Estilo do Editor quando focado */
+
+#editor {
+
+    flex: 1;
+
+    overflow-y: auto;
+
+    outline: none;
+
+    font-size: 1.15rem;
+
+    line-height: 1.8;
+
+    padding: 20px;
+
+    color: var(--text);
+
+    transition: all 0.3s ease;
+
+}
+
+
+
+#editor:focus {
+
+    background: rgba(255, 255, 255, 0.1);
+
+}
+
+
+
+/* Placeholder para o editor vazio */
+
+[contenteditable]:empty:before {
+
+    content: attr(placeholder);
+
+    color: rgba(0,0,0,0.3);
+
+    font-style: italic;
+
+}
+
+
+
+/* Estilização Geral do Botão de Trocar Usuário */
+
+.user-logout-container {
+
+    padding: 10px;
+
+    margin-bottom: 15px;
+
+}
+
+
+
+.btn-trocar-usuario {
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 10px;
+
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.15);
+
+    color: white;
+
+    font-family: 'Quicksand', sans-serif;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+    backdrop-filter: blur(5px);
+
+    margin-bottom: 6px;
+
+}
+
+
+
+.btn-trocar-usuario:hover {
+
+    transform: translateY(-2px);
+
+    background: rgba(255, 255, 255, 0.3);
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+
+}
+
+
+
+/* --- AJUSTES POR TEMA --- */
+
+
+
+/* Tema Diurno (Soft) */
+
+.theme-soft .btn-trocar-usuario {
+
+    background: rgba(255, 133, 162, 0.1); /* Rosa suave */
+
+    border-color: #ff85a2;
+
+    color: #ff85a2;
+
+}
+
+.theme-soft .btn-trocar-usuario:hover {
+
+    background: #ff85a2;
+
+    color: white;
+
+}
+
+
+
+/* Tema Noturno (Dark) */
+
+.theme-dark .btn-trocar-usuario {
+
+    background: rgba(108, 92, 231, 0.1); /* Roxo neon suave */
+
+    border-color: #a29bfe;
+
+    color: #a29bfe;
+
+}
+
+.theme-dark .btn-trocar-usuario:hover {
+
+    background: #6c5ce7;
+
+    color: white;
+
+    box-shadow: 0 0 15px rgba(108, 92, 231, 0.5);
+
+}
+
+
+
+/* Tema Colorido (Cosmic) */
+
+.theme-cosmic .btn-trocar-usuario {
+
+    background: rgba(255, 255, 255, 0.2);
+
+    border-color: rgba(255, 255, 255, 0.6);
+
+    color: white;
+
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+
+}
+
+.theme-cosmic .btn-trocar-usuario:hover {
+
+    background: linear-gradient(90deg, #ff85a2, #6c5ce7);
+
+    border-color: white;
+
+}
+
+/* NOVAS FUNCIONALIDADES */
+/* CONTAINER PRINCIPAL COSMIC */
+/* CONTAINER PRINCIPAL - Ajustado para ser mais compacto */
+.pomodoro-global-main {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px; /* Bordas um pouco menos arredondadas */
+    padding: 20px 30px 30px 30px; 
+    margin: 20px auto;
+    max-width: 400px; /* Diminuído de 500px para 400px */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+/* RELÓGIO - Diminuído de 7.5rem para 4.5rem */
+#pomoDisplay {
+    font-size: 4.5rem; 
+    font-weight: 800;
+    font-family: 'monospace';
+    margin: 0;
+    line-height: 1.1;
+    padding-top: 5px;
+    background: linear-gradient(to bottom, #fff, #a29bfe);
+    -webkit-background-clip: text;  
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 10px rgba(108, 92, 231, 0.4));
+    letter-spacing: -1px;
+    transition: all 0.5s ease;
+}
+
+/* BARRA DE INFO - Mais próxima do relógio */
+.pomo-info-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0 20px 0;
+}
+
+/* BOTÕES - Levemente menores para acompanhar o design */
+#btnPomoMain {
+    padding: 12px 35px;
+    font-size: 1rem;
+    border-radius: 15px;
+}
+
+.btn-reset-pomo {
+    width: 48px; 
+    height: 48px; 
+    border-radius: 15px;
+}
+
+/* BARRA DE INFORMAÇÕES */
+.pomo-info-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0 25px 0;
+}
+
+#pomoStatusLabel {
+    font-size: 0.9rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #a29bfe;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(162, 155, 254, 0.5);
+}
+
+.star-badge {
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    padding: 6px 16px;
+    border-radius: 50px;
+    color: #ffd700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    animation: pulse-gold 2s infinite;
+}
+
+/* CONTROLES E BOTÕES */
+.pomo-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    align-items: center;
+}
+
+#btnPomoMain {
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    color: white;
+    border: none;
+    padding: 18px 45px;
+    border-radius: 20px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(108, 92, 231, 0.3);
+    transition: 0.3s;
+}
+
+#btnPomoMain:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(108, 92, 231, 0.5);
+}
+
+.btn-reset-pomo {
+    background: rgba(255,255,255,0.05); 
+    border: 1px solid rgba(255,255,255,0.1); 
+    color: white; 
+    width: 55px; 
+    height: 55px; 
+    border-radius: 20px; 
+    cursor: pointer; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    transition: 0.3s;
+}
+
+.btn-reset-pomo:hover {
+    background: rgba(255,255,255,0.15);
+    transform: rotate(45deg);
+}
+
+@keyframes pulse-gold {
+    0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 215, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+}

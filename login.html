@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenStudy | Galaxy Pastel ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="login-style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>"></head>
+
+</head>
+<body>
+
+    <div class="main-container">
+        <section class="panel left-panel">
+            <div class="glass-card main-card">
+                <div class="header-content">
+                    <div class="star-wrapper">
+                        <img src="https://img.icons8.com/fluency/200/star.png" id="mainStar" class="interactive-star" alt="Estrela Zen">
+                    </div>
+                    <h1>ZenStudy</h1>
+                    <p class="tagline">Seu espaço de foco estelar.</p>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" id="campoNome" placeholder="Digite seu nome...">
+                    <button onclick="iniciarJornada()" class="btn-gradient">Entrar no Universo ✨</button>
+                    
+                    <div class="theme-switch-wrapper">
+                        <label class="theme-switch">
+                            <input type="checkbox" id="checkbox">
+                            <div class="slider round">
+                                <i class="fas fa-sun"></i>
+                                <i class="fas fa-moon"></i>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel right-panel">
+            <div class="glass-card player-card">
+                <div class="player-info">
+                    <div class="disc-animation" id="disc">
+                        <i class="fas fa-compact-disc"></i>
+                    </div>
+                    <h2 id="songTitle">Selecione uma trilha</h2>
+                    <p id="songArtist">Atmosfera Relaxante</p>
+                </div>
+
+                <div class="visualizer-container">
+                    <div class="v-bar"></div><div class="v-bar"></div><div class="v-bar"></div>
+                    <div class="v-bar"></div><div class="v-bar"></div>
+                </div>
+
+                <div class="player-controls">
+                    <button onclick="playPrev()" class="ctrl-btn"><i class="fas fa-backward-step"></i></button>
+                    <button onclick="toggleMusic()" id="btnPlay" class="ctrl-btn main-play"><i class="fas fa-play"></i></button>
+                    <button onclick="playNext()" class="ctrl-btn"><i class="fas fa-forward-step"></i></button>
+                </div>
+
+                <div class="galaxy-volume">
+                    <i class="fas fa-volume-low"></i>
+                    <input type="range" id="volControl" min="0" max="1" step="0.01" value="0.5">
+                    <i class="fas fa-volume-high"></i>
+                </div>
+
+                <div class="playlist-container" id="playlistItems"></div>
+            </div>
+        </section>
+    </div>
+
+
+    
+    <audio id="bgAudio" loop></audio>
+
+    <script>
+        const audio = document.getElementById('bgAudio');
+        const playBtn = document.getElementById('btnPlay');
+        const star = document.getElementById('mainStar');
+        const vol = document.getElementById('volControl');
+        const disc = document.getElementById('disc');
+        
+        const playlist = [
+            { name: "Nebulosa Rosa", artist: "Lofi Beats", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
+            { name: "Chuva em Saturno", artist: "Piano Zen", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" },
+            { name: "Sonho de Algodão", artist: "Chill Out", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" },
+            { name: "Pó de Estrela", artist: "Space Ambient", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" },
+            { name: "Aurora Boreal", artist: "Focus Alpha", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3" },
+            { name: "Vibrações de Vênus", artist: "Deep Work", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3" },
+            { name: "Cometa Noturno", artist: "Soft Lofi", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" },
+            { name: "Anéis de Urano", artist: "Study Vibes", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3" },
+            { name: "Galáxia de Giz", artist: "Kids Lofi", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3" },
+            { name: "Nuvem Mágica", artist: "Sweet Dreams", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3" }
+        ];
+
+        let currentIdx = 0;
+
+        const toggleSwitch = document.querySelector('#checkbox');
+        toggleSwitch.addEventListener('change', (e) => {
+            document.documentElement.setAttribute('data-theme', e.target.checked ? 'dark' : 'light');
+        });
+
+        function loadTrack(i) {
+            currentIdx = i;
+            audio.src = playlist[currentIdx].src;
+            document.getElementById('songTitle').innerText = playlist[currentIdx].name;
+            document.getElementById('songArtist').innerText = playlist[currentIdx].artist;
+            renderPlaylist();
+        }
+
+        function renderPlaylist() {
+            const list = document.getElementById('playlistItems');
+            list.innerHTML = playlist.map((track, i) => `
+                <div class="track-row ${i === currentIdx ? 'active' : ''}" onclick="selectTrack(${i})">
+                    <i class="fas ${i === currentIdx ? 'fa-headphones' : 'fa-music'}"></i>
+                    <span>${track.name}</span>
+                </div>
+            `).join('');
+        }
+
+        function selectTrack(i) {
+            loadTrack(i);
+            playMusic();
+        }
+
+        function toggleMusic() {
+            audio.paused ? playMusic() : pauseMusic();
+        }
+
+        function playMusic() {
+            audio.play();
+            playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            disc.classList.add('spinning');
+        }
+
+        function pauseMusic() {
+            audio.pause();
+            playBtn.innerHTML = '<i class="fas fa-play"></i>';
+            disc.classList.remove('spinning');
+        }
+
+        function playNext() { currentIdx = (currentIdx + 1) % playlist.length; loadTrack(currentIdx); playMusic(); }
+        function playPrev() { currentIdx = (currentIdx - 1 + playlist.length) % playlist.length; loadTrack(currentIdx); playMusic(); }
+
+        vol.oninput = (e) => audio.volume = e.target.value;
+
+        function iniciarJornada() {
+            const nome = document.getElementById('campoNome').value;
+            if(!nome) return;
+            star.style.animation = "superSpin 1s infinite linear";
+            confetti({
+                particleCount: 200,
+                spread: 90,
+                origin: { y: 0.6 },
+                colors: ['#FFB7CE', '#FFFFD1', '#BDE0FE', '#CCFFCC']
+            });
+            localStorage.setItem("nomeUsuarioZen", nome);
+            setTimeout(() => {
+                document.body.style.opacity = '0';
+                setTimeout(() => window.location.href = "index.html", 800);
+            }, 2000);
+        }
+
+        window.onload = () => loadTrack(0);
+    </script>
+</body>
+</html>
